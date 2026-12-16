@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=3"><img alt="Hossain Badsha — BIM Electrical Engineer &amp; Web/Android Developer" src="profile/cards/header-light.svg?v=3" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-face-dark.svg?v=4"><img alt="Hossain Badsha — BIM Electrical Engineer &amp; Web/Android Developer" src="profile/cards/header-face-light.svg?v=4" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img alt="About Hossain Badsha" src="profile/cards/about-light.svg" width="100%"></picture>
 

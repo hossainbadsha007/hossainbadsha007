@@ -110,7 +110,7 @@ const THEMES = {
   dark: {
     card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B',
     squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
-    face: ['#24100F', '#3D0E11', '#5A0D12', '#7E1016', '#B0131A', '#E1141A', '#FF5A5E'],
+    face: ['#24100F', '#8A4A44', '#D98A80', '#F2A49B', '#B0131A', '#7E1016', '#2E1A1C'],
     tile: '#1D0F10',
   },
 };
@@ -719,7 +719,7 @@ async function footerCard(theme) {
 // --------------------------------------------------------------- main ----
 
 const cards = [
-  { name: 'header', make: headerCard, width: '100%', alt: `${config.fullName} — ${config.role}` },
+  { name: 'header-face', make: headerCard, width: '100%', alt: `${config.fullName} — ${config.role}` },
   { name: 'about', make: aboutCard, width: '100%', alt: `About ${config.fullName}` },
   { name: 'stack', make: stackCard, width: '100%', alt: 'Stack' },
   { name: 'stats', make: statsCard, width: '49%', alt: 'GitHub stats', pair: true },
@@ -756,7 +756,7 @@ console.log(`Rendered ${cards.length * 2} card SVGs into profile/cards/`);
 
 function picture(card, prefix = 'profile/cards') {
   // Version query on the header busts GitHub's image cache after photo changes.
-  const v = card.name === 'header' ? '?v=3' : '';
+  const v = card.name === 'header-face' ? '?v=4' : '';
   const img = `<img alt="${esc(card.alt)}" src="${prefix}/${card.name}-light.svg${v}" width="${card.width}">`;
   const pic = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}/${card.name}-dark.svg${v}">${img}</picture>`;
   return card.url ? `<a href="${esc(card.url)}">${pic}</a>` : pic;
