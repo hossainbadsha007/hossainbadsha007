@@ -755,8 +755,10 @@ for (const card of cards) {
 console.log(`Rendered ${cards.length * 2} card SVGs into profile/cards/`);
 
 function picture(card, prefix = 'profile/cards') {
-  const img = `<img alt="${esc(card.alt)}" src="${prefix}/${card.name}-light.svg" width="${card.width}">`;
-  const pic = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}/${card.name}-dark.svg">${img}</picture>`;
+  // Version query on the header busts GitHub's image cache after photo changes.
+  const v = card.name === 'header' ? '?v=3' : '';
+  const img = `<img alt="${esc(card.alt)}" src="${prefix}/${card.name}-light.svg${v}" width="${card.width}">`;
+  const pic = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}/${card.name}-dark.svg${v}">${img}</picture>`;
   return card.url ? `<a href="${esc(card.url)}">${pic}</a>` : pic;
 }
 
