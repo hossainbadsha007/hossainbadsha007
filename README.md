@@ -1,62 +1,31 @@
-<p align="center"><img src="./banner.png" alt="Hossain Badsha — BCA, PAYME, BIM Electrical" width="100%"></p>
+<div align="center">
 
-<h1 align="center">Hi, I'm Hossain Badsha</h1>
-<p align="center"><b>BCA Student · Building PAYME · BIM Electrical Engineering</b></p>
-<p align="center">I build practical web and Android products focused on fintech, secure payment workflows and AI tools.</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img alt="Hossain Badsha — BIM Electrical Engineer &amp; Web/Android Developer" src="profile/cards/header-light.svg" width="100%"></picture>
 
-<p align="center">
-<a href="https://payme.hbadsha.online"><img src="https://img.shields.io/badge/PAYME-Live%20Website-111111?style=for-the-badge" alt="PAYME"></a>
-<a href="https://www.linkedin.com/in/hossainbadsha/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-<a href="mailto:info@hbadsha.online"><img src="https://img.shields.io/badge/Email-info%40hbadsha.online-555555?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-<img src="https://komarev.com/ghpvc/?username=hossainbadsha007&label=Profile%20views&color=111111&style=for-the-badge" alt="Profile views">
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img alt="About Hossain Badsha" src="profile/cards/about-light.svg" width="100%"></picture>
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img alt="Stack" src="profile/cards/stack-light.svg" width="100%"></picture>
 
-## 🚀 Featured Project — PAYME
-### FamPay UPI Payment Gateway · [payme.hbadsha.online](https://payme.hbadsha.online)
-Independent FamPay UPI gateway for Indian merchants.
-- QR checkout & shareable payment links
-- 12-digit UTR verification
-- Merchant dashboard & secure admin panel
-- OTP · Cloudflare Turnstile · Google Sign-In
-- Backend-first security — secrets stay server-side
-> Project code is private. Live product is available above.
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img alt="GitHub stats" src="profile/cards/stats-light.svg" width="49%"></picture>
 
-## 👨‍💻 About Me
-- 🎓 BCA, Panskura Banamali College (2024–2027)
-- 🏗️ BIM / Electrical Engineering, Prodigy Engineering Consultants
-- 📱 App Development, Global Internship Mission
-- 💡 Fintech · AI tools · Web · Android
-- 📍 Purba Medinipur, West Bengal, India
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img alt="Languages" src="profile/cards/languages-light.svg" width="49%"></picture>
 
-## 🛠️ Services
-| Web Development | Android App Development |
-|---|---|
-| Business websites, dashboards, payment flows | Practical Android apps, clean UI, API integration |
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img alt="Contribution streak" src="profile/cards/streak-light.svg" width="100%"></picture>
 
-## 💻 Tech Stack
-<p>
-<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
-<img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white">
-<img src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white">
-<img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white">
-<img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white">
-<img src="https://img.shields.io/badge/Prompt%20Engineering-6B7280?style=flat-square">
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><img alt="Projects" src="profile/cards/projects-heading-light.svg" width="100%"></picture>
 
-## 📊 GitHub Stats
-<p align="center">
-<img src="https://github-readme-stats.vercel.app/api?username=hossainbadsha007&show_icons=true&theme=default&hide_border=true" alt="GitHub stats" height="165">
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hossainbadsha007&layout=compact&theme=default&hide_border=true" alt="Top languages" height="165">
-</p>
-<p align="center"><img src="https://streak-stats.demolab.com?user=hossainbadsha007&theme=default&hide_border=true" alt="GitHub streak"></p>
+<a href="https://github.com/hossainbadsha007"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img alt="UPI Payment Gateway" src="profile/cards/project-1-light.svg" width="49%"></picture></a>
 
-## 🌱 Currently Building
-- **PAYME** — FamPay UPI gateway for Indian merchants
-- Practical AI-powered tools and automation
+<a href="https://github.com/hossainbadsha007/wacrm"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><img alt="WTP WhatsApp CRM" src="profile/cards/project-2-light.svg" width="49%"></picture></a>
 
----
-<p align="center"><i>Open to collaboration on web, Android and fintech products.</i></p>
+<a href="https://github.com/hossainbadsha007"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><img alt="Cinematic Portfolio" src="profile/cards/project-3-light.svg" width="49%"></picture></a>
+
+<a href="https://www.linkedin.com/in/hossainbadsha/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><img alt="BIM Electrical Design" src="profile/cards/project-4-light.svg" width="49%"></picture></a>
+
+<a href="https://www.linkedin.com/in/hossainbadsha/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img alt="LinkedIn" src="profile/cards/link-linkedin-light.svg" width="23%"></picture></a>
+<a href="https://github.com/hossainbadsha007"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img alt="GitHub" src="profile/cards/link-github-light.svg" width="23%"></picture></a>
+<a href="mailto:info@hbadsha.online"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img alt="Email" src="profile/cards/link-email-light.svg" width="23%"></picture></a>
+<a href="https://hbadsha.online"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-website-dark.svg"><img alt="Website" src="profile/cards/link-website-light.svg" width="23%"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img alt="Everything up-to-date" src="profile/cards/footer-light.svg" width="100%"></picture>
+
+</div>
