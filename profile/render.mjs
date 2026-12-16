@@ -1,5 +1,6 @@
-// Draw every profile card twice (light + dark) into profile/cards/ and
-// write README.md + profile/preview.html.
+// Draw every profile card twice (light + dark) into profile/cards/, compose
+// them into ONE big box (profile-onebox-light/dark.svg) that the README
+// shows as a single picture, and write README.md + profile/preview.html.
 //
 // GitHub READMEs cannot run JavaScript, so each card is a self-contained
 // SVG: CSS keyframe animation inside the file, JetBrains Mono subset and
@@ -204,7 +205,10 @@ function animationCss(duration) {
   `;
 }
 
-async function cardSvg({ width, height, theme, title, duration = 12, body }) {
+async function cardSvg({ width, height, theme, title, duration = 12, body, bare = false }) {
+  // Bare mode: hand the section body back for composing into the one-box
+  // profile, instead of wrapping it in its own bordered card.
+  if (bare) return { width, height, title, duration, body };
   const t = THEMES[theme];
   const plainText = body.replace(/<[^>]+>/g, ' ');
   const css = `${await fontCss(`${title} ${plainText}`)}${animationCss(duration)}`;
@@ -325,7 +329,7 @@ async function photoGrid() {
   return levels;
 }
 
-async function headerCard(theme) {
+async function headerCard(theme, opts = {}) {
   const t = THEMES[theme];
   const levels = await photoGrid();
   const parts = [];
@@ -337,7 +341,9 @@ async function headerCard(theme) {
   const step = cell + gap;
   const fx = 44;
   const fy = 44;
-  parts.push(`<rect x="${fx - 12}" y="${fy - 12}" width="${40 * step + 22}" height="${40 * step + 22}" rx="16" fill="none" stroke="${t.border}" stroke-width="2"/>`);
+  if (!opts.bare) {
+    parts.push(`<rect x="${fx - 12}" y="${fy - 12}" width="${40 * step + 22}" height="${40 * step + 22}" rx="16" fill="none" stroke="${t.border}" stroke-width="2"/>`);
+  }
   for (let y = 0; y < 40; y += 1) {
     for (let x = 0; x < 40; x += 1) {
       const level = levels[y * 40 + x];
@@ -394,13 +400,13 @@ async function headerCard(theme) {
   return cardSvg({
     width: 1280, height: 420, theme, duration: 13,
     title: `${config.fullName} — ${config.role}, ${config.location}`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
 // -------------------------------------------------------------- about ----
 
-async function aboutCard(theme) {
+async function aboutCard(theme, opts = {}) {
   const t = THEMES[theme];
   const parts = [cardTitle(t, '$ git log --graph --oneline')];
   const x = 84;
@@ -429,13 +435,13 @@ async function aboutCard(theme) {
   return cardSvg({
     width: 1280, height: firstY + config.about.length * rowH + 34, theme, duration: 12,
     title: `About ${config.fullName}`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
 // -------------------------------------------------------------- stack ----
 
-async function stackCard(theme) {
+async function stackCard(theme, opts = {}) {
   const t = THEMES[theme];
   const parts = [cardTitle(t, 'Stack')];
   const perRow = 8;
@@ -461,13 +467,13 @@ async function stackCard(theme) {
   return cardSvg({
     width: 1280, height: 112 + rows * (tile + gap) + 28, theme, duration: 12,
     title: `${config.fullName}'s stack: ${config.stack.map((tool) => tool.name).join(', ')}`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
 // -------------------------------------------------------------- stats ----
 
-async function statsCard(theme) {
+async function statsCard(theme, opts = {}) {
   const t = THEMES[theme];
   const parts = [cardTitle(t, 'GitHub stats'), sampleLabel(t, 586, 58)];
   const metrics = [
@@ -502,7 +508,7 @@ async function statsCard(theme) {
   return cardSvg({
     width: 630, height: 432, theme, duration: 11,
     title: `GitHub stats${sample ? ' (sample data)' : ''}: ${metrics.map(([l, v]) => `${v} ${l}`).join(', ')}`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
@@ -513,7 +519,7 @@ const LANGUAGE_SHADES = {
   dark: ['#FF5A5E', '#E1141A', '#9A1218', '#F08A80', '#A98F8B', '#5A0D12'],
 };
 
-async function languagesCard(theme) {
+async function languagesCard(theme, opts = {}) {
   const t = THEMES[theme];
   const parts = [cardTitle(t, 'Languages'), sampleLabel(t, 586, 58)];
   const shades = LANGUAGE_SHADES[theme];
@@ -543,13 +549,13 @@ async function languagesCard(theme) {
   return cardSvg({
     width: 630, height: 432, theme, duration: 12,
     title: `Languages${sample ? ' (sample data)' : ''}: ${data.languages.map((l) => `${l.name} ${l.percent}%`).join(', ')}`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
 // ------------------------------------------------------------- streak ----
 
-async function streakCard(theme) {
+async function streakCard(theme, opts = {}) {
   const t = THEMES[theme];
   const parts = [cardTitle(t, 'Contribution streak'), sampleLabel(t, 1236, 58)];
   const days = data.calendar.slice(-371);
@@ -605,7 +611,7 @@ async function streakCard(theme) {
   return cardSvg({
     width: 1280, height: 392, theme, duration: 14,
     title: `Contribution streak${sample ? ' (sample data)' : ''}: ${total} total, current ${current.length} days, longest ${longest.length} days`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
@@ -616,7 +622,7 @@ const LANGUAGE_DOTS = {
   HTML: '#E34F26', CSS: '#663399', BIM: '#E1141A',
 };
 
-async function projectsHeadingCard(theme) {
+async function projectsHeadingCard(theme, opts = {}) {
   const t = THEMES[theme];
   const rand = seededRandom(`${config.username}-projects-heading`);
   const parts = [cardTitle(t, 'Projects', 44, 66)];
@@ -630,11 +636,11 @@ async function projectsHeadingCard(theme) {
   return cardSvg({
     width: 1280, height: 118, theme, duration: 11,
     title: `${config.fullName}'s projects`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
-async function projectCard(theme, project, index) {
+async function projectCard(theme, project, index, opts = {}) {
   const t = THEMES[theme];
   const rand = seededRandom(`${config.username}-${project.name}`);
   const parts = [];
@@ -669,13 +675,13 @@ async function projectCard(theme, project, index) {
   return cardSvg({
     width: 630, height: 224, theme, duration: 11 + (index % 3),
     title: `${project.name} — ${project.description}`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
 // -------------------------------------------------------------- links ----
 
-async function linkCard(theme, link) {
+async function linkCard(theme, link, opts = {}) {
   const t = THEMES[theme];
   const parts = [
     `<g class="flip"${delay(0.2)}>${iconSvg(link.icon, 34, 26, 44, t)}</g>`,
@@ -687,13 +693,13 @@ async function linkCard(theme, link) {
   return cardSvg({
     width: 310, height: 96, theme, duration: 10,
     title: `${config.fullName} on ${link.name}`,
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
 // ------------------------------------------------------------- footer ----
 
-async function footerCard(theme) {
+async function footerCard(theme, opts = {}) {
   const t = THEMES[theme];
   const parts = [];
   parts.push(`<text class="f" x="44" y="66" font-size="27" font-weight="700" fill="${t.text}"${delay(0.15)}>$ git push origin main</text>`);
@@ -712,7 +718,7 @@ async function footerCard(theme) {
   return cardSvg({
     width: 1280, height: 196, theme, duration: 12,
     title: 'Everything up-to-date',
-    body: parts.join('\n'),
+    body: parts.join('\n'), bare: opts.bare,
   });
 }
 
@@ -728,7 +734,7 @@ const cards = [
   { name: 'projects-heading', make: projectsHeadingCard, width: '100%', alt: 'Projects' },
   ...config.projects.map((project, i) => ({
     name: `project-${i + 1}`,
-    make: (theme) => projectCard(theme, project, i),
+    make: (theme, opts) => projectCard(theme, project, i, opts),
     width: '49%',
     alt: project.name,
     url: project.url,
@@ -736,7 +742,7 @@ const cards = [
   })),
   ...config.links.map((link) => ({
     name: `link-${link.name.toLowerCase()}`,
-    make: (theme) => linkCard(theme, link),
+    make: (theme, opts) => linkCard(theme, link, opts),
     width: '23%',
     alt: link.name,
     url: link.url,
@@ -754,34 +760,106 @@ for (const card of cards) {
 }
 console.log(`Rendered ${cards.length * 2} card SVGs into profile/cards/`);
 
-function picture(card, prefix = 'profile/cards') {
-  // Version query on the header busts GitHub's image cache after photo changes.
-  const v = card.name === 'header-face' ? '?v=4' : '';
-  const img = `<img alt="${esc(card.alt)}" src="${prefix}/${card.name}-light.svg${v}" width="${card.width}">`;
-  const pic = `<picture><source media="(prefers-color-scheme: dark)" srcset="${prefix}/${card.name}-dark.svg${v}">${img}</picture>`;
-  return card.url ? `<a href="${esc(card.url)}">${pic}</a>` : pic;
+// ------------------------------------------------------------ one box ----
+
+// All sections inside ONE big box: a single outer border/background, with
+// only subtle divider lines between sections — no separate card boxes.
+// Half-width sections sit side by side within the 1280 width.
+async function oneBoxSvg(theme) {
+  const t = THEMES[theme];
+  const byName = {};
+  for (const card of cards) {
+    byName[card.name] = await card.make(theme, { bare: true });
+  }
+  const linkNames = config.links.map((link) => `link-${link.name.toLowerCase()}`);
+  // Rows of [section names, dividerBefore]. Project rows stay grouped
+  // under their heading with no divider between them.
+  const rows = [
+    [['header-face'], false],
+    [['about'], true],
+    [['stack'], true],
+    [['stats', 'languages'], true],
+    [['streak'], true],
+    [['projects-heading'], true],
+    [['project-1', 'project-2'], false],
+    [['project-3', 'project-4'], false],
+    [linkNames, true],
+    [['footer'], true],
+  ];
+  const width = 1280;
+  const parts = [];
+  const plainText = [];
+  let y = 0;
+  for (const [names, divider] of rows) {
+    if (divider) {
+      parts.push(
+        `<line x1="44" y1="${y + 1}" x2="1236" y2="${y + 1}" stroke="${t.border}" stroke-width="2"/>`,
+      );
+      y += 2;
+    }
+    const rowHeight = Math.max(...names.map((name) => byName[name].height));
+    const totalWidth = names.reduce((sum, name) => sum + byName[name].width, 0);
+    const gap = names.length > 1 ? (width - totalWidth) / (names.length - 1) : 0;
+    let x = names.length > 1 ? 0 : (width - totalWidth) / 2;
+    for (const name of names) {
+      const section = byName[name];
+      parts.push(`<g transform="translate(${x.toFixed(1)} ${y})">\n${section.body}\n</g>`);
+      plainText.push(section.title, section.body.replace(/<[^>]+>/g, ' '));
+      x += section.width + gap;
+    }
+    y += rowHeight;
+  }
+  const height = y;
+  const title = `${config.fullName} — ${config.role}, ${config.location}`;
+  // One shared animation loop for the whole box (14s build-hold-clear).
+  const css = `${await fontCss(`${title} ${plainText.join(' ')}`)}${animationCss(14)}`;
+  return {
+    height,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
+<title>${esc(title)}</title>
+<style>${css}</style>
+<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="${t.card}" stroke="${t.border}" stroke-width="2"/>
+${parts.join('\n')}
+</svg>
+`,
+  };
 }
 
-const readmeLines = ['<div align="center">', ''];
-for (const card of cards) {
-  readmeLines.push(picture(card));
-  if (!card.inline) readmeLines.push('');
+for (const theme of ['light', 'dark']) {
+  const { svg, height } = await oneBoxSvg(theme);
+  await writeFile(join(here, 'cards', `profile-onebox-${theme}.svg`), svg);
+  console.log(`Rendered profile-onebox-${theme}.svg (1280x${height})`);
 }
-readmeLines.push('</div>', '');
-await writeFile(join(root, 'README.md'), readmeLines.join('\n'));
+
+// README: the one box as a single picture. Links inside an SVG image are
+// not clickable, so one small plain-text link row sits below it.
+const linkRow = config.links
+  .map((link) => `[${link.name}](${link.url})`)
+  .join(' | ');
+const readme = `<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-onebox-dark.svg?v=1"><img alt="${esc(config.fullName)} — ${esc(config.role)}, ${esc(config.location)}" src="profile/cards/profile-onebox-light.svg?v=1" width="100%"></picture>
+
+${linkRow}
+
+</div>
+`;
+await writeFile(join(root, 'README.md'), readme);
 console.log('Wrote README.md');
 
-// Local preview: every card in light and dark at GitHub README width.
+// Local preview: the one box in light and dark at GitHub README width.
 function previewSection(theme) {
   const bg = theme === 'dark' ? '#0d1117' : '#ffffff';
   const fg = theme === 'dark' ? '#e6edf3' : '#1f2328';
-  const rows = cards.map((card) => {
-    const img = `<img alt="${esc(card.alt)}" src="cards/${card.name}-${theme}.svg" style="width:${card.width}">`;
-    return card.url ? `<a href="${esc(card.url)}">${img}</a>` : img;
-  }).join('\n');
+  const links = config.links
+    .map((link) => `<a href="${esc(link.url)}" style="color:${fg}">${esc(link.name)}</a>`)
+    .join(' | ');
   return `<section style="background:${bg};color:${fg};padding:32px 16px">
 <h2 style="font-family:monospace;text-align:center">${theme} mode</h2>
-<div style="max-width:1012px;margin:0 auto;text-align:center">${rows}</div>
+<div style="max-width:1012px;margin:0 auto;text-align:center">
+<img alt="${esc(config.fullName)} — ${esc(config.role)}" src="cards/profile-onebox-${theme}.svg" style="width:100%">
+<p style="font-family:monospace">${links}</p>
+</div>
 </section>`;
 }
 await writeFile(join(here, 'preview.html'), `<!doctype html>
