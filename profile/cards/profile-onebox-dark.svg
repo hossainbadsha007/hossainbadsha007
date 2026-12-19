@@ -2462,6 +2462,7 @@
 <rect class="a" x="844.8" y="164.2" width="12" height="12" rx="3" fill="#FF5A5E" stroke="#E1141A" stroke-width="1.4" style="animation-delay:1.10s"/>
 <rect class="a" x="844.8" y="179.6" width="12" height="12" rx="3" fill="#FF5A5E" stroke="#E1141A" stroke-width="1.4" style="animation-delay:1.17s"/>
 <rect class="a" x="844.8" y="195.0" width="12" height="12" rx="3" fill="#24100F" style="animation-delay:1.49s"/>
+<rect class="a" x="844.8" y="210.4" width="12" height="12" rx="3" fill="#24100F" style="animation-delay:1.51s"/>
 <text class="f" x="44" y="255.8" font-size="17" fill="#A98F8B" style="animation-delay:1.40s">Less</text>
 <rect class="a" x="102" y="241.8" width="14" height="14" rx="3" fill="#24100F" style="animation-delay:1.45s"/>
 <rect class="a" x="122" y="241.8" width="14" height="14" rx="3" fill="#5A0D12" style="animation-delay:1.53s"/>
@@ -2476,8 +2477,8 @@
 <text class="f" x="948" y="180" font-size="16" fill="#A98F8B" style="animation-delay:1.05s">last 12 months</text>
 <rect class="a" x="920" y="196" width="14" height="14" rx="3" fill="#E1141A" style="animation-delay:1.05s"/>
 <text class="f" x="948" y="210" font-size="19" fill="#A98F8B" style="animation-delay:1.10s">Current streak</text>
-<text class="f" x="948" y="248" font-size="34" font-weight="700" fill="#FBF3EC" style="animation-delay:1.20s">2 days</text>
-<text class="f" x="948" y="274" font-size="16" fill="#A98F8B" style="animation-delay:1.30s">Dec 16, 2026 - Dec 17, 2026</text>
+<text class="f" x="948" y="248" font-size="34" font-weight="700" fill="#FBF3EC" style="animation-delay:1.20s">0 days</text>
+<text class="f" x="948" y="274" font-size="16" fill="#A98F8B" style="animation-delay:1.30s">-</text>
 <rect class="a" x="920" y="290" width="14" height="14" rx="3" fill="#FF5A5E" style="animation-delay:1.30s"/>
 <text class="f" x="948" y="304" font-size="19" fill="#A98F8B" style="animation-delay:1.35s">Longest streak</text>
 <text class="f" x="948" y="342" font-size="34" font-weight="700" fill="#FBF3EC" style="animation-delay:1.45s">2 days</text>
