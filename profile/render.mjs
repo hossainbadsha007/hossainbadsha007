@@ -238,7 +238,7 @@ function cardTitle(t, text, x = 44, y = 58) {
 const ICON_EXPORTS = {
   openjdk: 'siOpenjdk', javascript: 'siJavascript', html5: 'siHtml5', css: 'siCss',
   c: 'siC', cplusplus: 'siCplusplus', android: 'siAndroid', git: 'siGit',
-  github: 'siGithub', supabase: 'siSupabase',
+  github: 'siGithub', supabase: 'siSupabase', neon: 'siNeon', mongodb: 'siMongodb',
 };
 
 function luminance(hex) {
