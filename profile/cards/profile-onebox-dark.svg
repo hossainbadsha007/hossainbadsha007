@@ -1962,7 +1962,7 @@
 <rect class="drop" x="55" y="222" width="62" height="20" rx="4" fill="#E1141A" style="animation-delay:0.75s"/>
 <rect class="drop" x="55" y="197" width="62" height="20" rx="4" fill="#FF5A5E" style="animation-delay:0.84s"/>
 <rect class="drop" x="55" y="172" width="62" height="20" rx="4" fill="#FF5A5E" style="animation-delay:0.93s"/>
-<text class="f" x="86" y="158" text-anchor="middle" font-size="27" font-weight="700" fill="#FBF3EC" style="animation-delay:1.22s">16</text>
+<text class="f" x="86" y="158" text-anchor="middle" font-size="27" font-weight="700" fill="#FBF3EC" style="animation-delay:1.22s">17</text>
 <text class="f" x="86" y="402" text-anchor="middle" font-size="18" fill="#A98F8B" style="animation-delay:0.40s">Commits</text>
 <rect class="drop" x="169" y="347" width="62" height="20" rx="4" fill="#5A0D12" style="animation-delay:0.48s"/>
 <text class="f" x="200" y="333" text-anchor="middle" font-size="27" font-weight="700" fill="#FBF3EC" style="animation-delay:0.77s">0</text>
@@ -2453,7 +2453,7 @@
 <rect class="a" x="814.0" y="210.4" width="12" height="12" rx="3" fill="#24100F" style="animation-delay:1.47s"/>
 <rect class="a" x="829.4" y="118.0" width="12" height="12" rx="3" fill="#24100F" style="animation-delay:1.37s"/>
 <rect class="a" x="829.4" y="133.4" width="12" height="12" rx="3" fill="#24100F" style="animation-delay:1.39s"/>
-<rect class="a" x="829.4" y="148.8" width="12" height="12" rx="3" fill="#9A1218" style="animation-delay:1.41s"/>
+<rect class="a" x="829.4" y="148.8" width="12" height="12" rx="3" fill="#FF5A5E" style="animation-delay:1.41s"/>
 <rect class="a" x="829.4" y="164.2" width="12" height="12" rx="3" fill="#24100F" style="animation-delay:1.43s"/>
 <rect class="a" x="829.4" y="179.6" width="12" height="12" rx="3" fill="#24100F" style="animation-delay:1.45s"/>
 <rect class="a" x="829.4" y="195.0" width="12" height="12" rx="3" fill="#24100F" style="animation-delay:1.47s"/>
@@ -2475,7 +2475,7 @@
 <text class="f" x="850.2" y="255.8" text-anchor="end" font-size="17" fill="#E1141A" style="animation-delay:1.70s">longest streak highlighted</text>
 <rect class="a" x="920" y="102" width="14" height="14" rx="3" fill="#E1141A" style="animation-delay:0.80s"/>
 <text class="f" x="948" y="116" font-size="19" fill="#A98F8B" style="animation-delay:0.85s">Total contributions</text>
-<text class="f" x="948" y="154" font-size="34" font-weight="700" fill="#FBF3EC" style="animation-delay:0.95s">27</text>
+<text class="f" x="948" y="154" font-size="34" font-weight="700" fill="#FBF3EC" style="animation-delay:0.95s">28</text>
 <text class="f" x="948" y="180" font-size="16" fill="#A98F8B" style="animation-delay:1.05s">last 12 months</text>
 <rect class="a" x="920" y="196" width="14" height="14" rx="3" fill="#E1141A" style="animation-delay:1.05s"/>
 <text class="f" x="948" y="210" font-size="19" fill="#A98F8B" style="animation-delay:1.10s">Current streak</text>
