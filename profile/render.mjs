@@ -839,6 +839,8 @@ const linkRow = config.links
 const readme = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-onebox-dark.svg?v=2"><img alt="${esc(config.fullName)} — ${esc(config.role)}, ${esc(config.location)}" src="profile/cards/profile-onebox-light.svg?v=2" width="100%"></picture>
 
 ${linkRow}
+
+**Project:** [LIFE LINE INVOICE](https://lifeline.hbadsha.online) — bill, invoice and quotation website.
 `;
 await writeFile(join(root, 'README.md'), readme);
 console.log('Wrote README.md');
