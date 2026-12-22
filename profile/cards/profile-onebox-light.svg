@@ -2460,6 +2460,7 @@
 <rect class="a" x="829.4" y="210.4" width="12" height="12" rx="3" fill="#9A0B10" style="animation-delay:1.49s"/>
 <rect class="a" x="844.8" y="118.0" width="12" height="12" rx="3" fill="#9A0B10" style="animation-delay:1.39s"/>
 <rect class="a" x="844.8" y="133.4" width="12" height="12" rx="3" fill="#F1E2DD" style="animation-delay:1.41s"/>
+<rect class="a" x="844.8" y="148.8" width="12" height="12" rx="3" fill="#F1E2DD" style="animation-delay:1.43s"/>
 <text class="f" x="44" y="255.8" font-size="17" fill="#7A5E5A" style="animation-delay:1.40s">Less</text>
 <rect class="a" x="102" y="241.8" width="14" height="14" rx="3" fill="#F1E2DD" style="animation-delay:1.45s"/>
 <rect class="a" x="122" y="241.8" width="14" height="14" rx="3" fill="#F7C6BF" style="animation-delay:1.53s"/>
@@ -2474,8 +2475,8 @@
 <text class="f" x="948" y="180" font-size="16" fill="#7A5E5A" style="animation-delay:1.05s">last 12 months</text>
 <rect class="a" x="920" y="196" width="14" height="14" rx="3" fill="#E1141A" style="animation-delay:1.05s"/>
 <text class="f" x="948" y="210" font-size="19" fill="#7A5E5A" style="animation-delay:1.10s">Current streak</text>
-<text class="f" x="948" y="248" font-size="34" font-weight="700" fill="#1E0B0C" style="animation-delay:1.20s">2 days</text>
-<text class="f" x="948" y="274" font-size="16" fill="#7A5E5A" style="animation-delay:1.30s">Dec 19, 2026 - Dec 20, 2026</text>
+<text class="f" x="948" y="248" font-size="34" font-weight="700" fill="#1E0B0C" style="animation-delay:1.20s">0 days</text>
+<text class="f" x="948" y="274" font-size="16" fill="#7A5E5A" style="animation-delay:1.30s">-</text>
 <rect class="a" x="920" y="290" width="14" height="14" rx="3" fill="#9A0B10" style="animation-delay:1.30s"/>
 <text class="f" x="948" y="304" font-size="19" fill="#7A5E5A" style="animation-delay:1.35s">Longest streak</text>
 <text class="f" x="948" y="342" font-size="34" font-weight="700" fill="#1E0B0C" style="animation-delay:1.45s">2 days</text>
